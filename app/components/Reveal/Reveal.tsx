@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
 
 interface RevealProps {
   children: ReactNode;
@@ -13,14 +13,8 @@ interface RevealProps {
 }
 
 /**
- * Fades + slides content up as it scrolls into view, once. Respects
- * prefers-reduced-motion (skips the motion entirely rather than just
- * speeding it up, since framer-motion's JS-driven animation isn't
- * covered by the CSS reduced-motion override in globals.css).
- *
- * Usage:
- *   <Reveal><h2>Heading</h2></Reveal>
- *   {items.map((item, i) => <Reveal key={item.id} delay={i * 0.08}>...</Reveal>)}
+ * Gently lifts content into place as it enters the viewport without ever
+ * trapping sections at opacity: 0 on tall blocks, mobile screens, or iframes.
  */
 export default function Reveal({
   children,
@@ -29,22 +23,69 @@ export default function Reveal({
   as = "div",
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
-  const MotionTag = motion[as];
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [entered, setEntered] = useState(false);
 
-  if (shouldReduceMotion) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const el = ref.current;
+    if (!el) return;
+
+    const checkPosition = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120) {
+        setEntered(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkPosition()) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0, rootMargin: "120px 0px" }
+    );
+
+    observer.observe(el);
+
+    const onScroll = () => {
+      if (checkPosition()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [shouldReduceMotion]);
+
+  const Tag = as;
+  const active = shouldReduceMotion || entered;
 
   return (
-    <MotionTag
+    <Tag
+      ref={ref as never}
       className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      style={{
+        opacity: 1,
+        transform: active ? "translateY(0)" : "translateY(14px)",
+        transition: shouldReduceMotion
+          ? "none"
+          : `transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+      }}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

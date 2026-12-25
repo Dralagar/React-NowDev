@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Container from "../components/Container/page";
-import SectionHeading from "../components/SectionHeading/SectionHeading";
 import Button from "../components/Button/Button";
-import { caseStudies, cta } from "../lib/content";
-import styles from "../styles/Portfolio.module.css";
-import shared from "../styles/shared.module.css";
 import Reveal from "../components/Reveal/Reveal";
+import { caseStudies, cta } from "../lib/content";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -16,21 +15,16 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <main>
-      {/* =========================================================
-          INTRO
-      ========================================================= */}
-      <section className={`relative overflow-hidden bg-navy text-white ${shared.heroBlobs}`}>
-        <Container className={`relative section-y ${shared.fadeInUp}`}>
-          <div className="max-w-2xl">
-            <p className="mb-6 inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-blue-light">
-              Our work
-            </p>
-
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
-              Real organisations, real outcomes
+      {/* INTRO */}
+      <section className="section-border py-24 md:py-32">
+        <Container>
+          <div className="max-w-[780px]">
+            <div className="eyebrow">Our work</div>
+            <h1 className="font-heading text-[clamp(42px,6.2vw,76px)] font-medium leading-[1.05] tracking-[-0.045em] text-ink">
+              Real organisations, real{" "}
+              <span className="text-green">outcomes.</span>
             </h1>
-
-            <p className="mt-6 text-lg leading-relaxed text-white/80">
+            <p className="mt-6 max-w-[580px] text-[17px] leading-[1.7] text-muted">
               A selection of the work we&apos;ve delivered across Kenya and
               Uganda&apos;s business, refugee-led, and community-organisation
               ecosystem.
@@ -39,74 +33,80 @@ export default function PortfolioPage() {
         </Container>
       </section>
 
-      {/* =========================================================
-          CASE STUDIES
-      ========================================================= */}
-      <section className="section-y">
+      {/* CASE STUDIES */}
+      <section className="section-border section-y">
         <Container>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {caseStudies.map((caseStudy, index) => (
-              <Reveal key={caseStudy.slug} delay={(index % 2) * 0.1}>
-                <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white ${styles.card}`}
+              <Reveal key={caseStudy.slug} delay={(index % 2) * 0.08}>
+                <Link
+                  href={caseStudy.href}
+                  className="card-glass group flex h-full min-h-[340px] flex-col p-8 md:p-10"
                 >
-                  <div className={styles.topBar} />
-
-                  <div className="flex flex-1 flex-col p-7">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-blue">
+                  <div className="mb-12 flex items-center justify-between gap-4">
+                    <span className="card-index">
+                      {String(index + 1).padStart(2, "0")} /{" "}
                       {caseStudy.category}
-                    </p>
-
-                    <h3 className="mt-2 text-lg font-semibold text-navy">
-                      {caseStudy.client}
-                    </h3>
-
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-gray">
-                      {caseStudy.summary}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {caseStudy.services.map((service) => (
-                        <span
-                          key={service}
-                          className={`rounded-full border border-border bg-light px-3 py-1 text-xs text-navy ${styles.tag}`}
-                        >
-                          {service}
-                        </span>
-                      ))}
-                    </div>
-
-                    <p className="mt-4 text-xs font-medium text-gray">
+                    </span>
+                    <span className="text-[13px] font-semibold text-index">
                       {caseStudy.status} · {caseStudy.year}
-                    </p>
-
-                    <div className="mt-5">
-                      <Button href={caseStudy.href} variant="ghost">
-                        Read case study →
-                      </Button>
-                    </div>
+                    </span>
                   </div>
-                </article>
+
+                  <h2 className="font-heading text-[30px] font-medium leading-[1.15] tracking-[-0.035em] text-ink">
+                    {caseStudy.client}
+                  </h2>
+
+                  <p className="mt-3 flex-1 text-[15px] leading-[1.7] text-muted">
+                    {caseStudy.summary}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {caseStudy.services.map((service) => (
+                      <span
+                        key={service}
+                        className="rounded-full border border-border bg-white/80 px-3.5 py-1 text-[12px] font-semibold text-eyebrow"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+
+                  <span className="mt-7 inline-flex items-center gap-1.5 border-t border-border pt-5 text-[14px] font-bold text-ink transition-colors group-hover:text-green-dark">
+                    Read case study
+                    <ArrowUpRight
+                      className="h-4 w-4 text-green transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* =========================================================
-          CTA
-      ========================================================= */}
-      <section className="section-y bg-light">
+      {/* CTA */}
+      <section className="section-y">
         <Container>
-          <SectionHeading
-            title="Want to see your organisation here next?"
-            description={cta.description}
-          />
-          <div className="flex flex-wrap gap-4">
-            <Button href={cta.primary.href}>{cta.primary.label}</Button>
-            <Button href={cta.secondary.href} variant="ghost">
-              {cta.secondary.label}
-            </Button>
+          <div className="max-w-[700px]">
+            <div className="eyebrow">Work with us</div>
+            <h2 className="font-heading text-[clamp(34px,4.5vw,54px)] font-medium leading-[1.08] tracking-[-0.045em] text-ink">
+              Want to see your organisation here next?
+            </h2>
+            <p className="mt-5 text-[17px] leading-[1.7] text-muted">
+              {cta.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href={cta.primary.href}>
+                <span>{cta.primary.label}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href={cta.secondary.href} variant="ghost">
+                <span>{cta.secondary.label}</span>
+                <ArrowUpRight className="h-4 w-4 text-green" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

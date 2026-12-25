@@ -78,6 +78,8 @@ export const audiences = [
     shortDescription:
       "Digital products and growth solutions for ambitious businesses.",
 
+    icon: "building-2",
+
     href: "/services",
   },
 
@@ -91,6 +93,8 @@ export const audiences = [
 
     shortDescription:
       "Digital visibility and communication for organisations creating meaningful change.",
+
+    icon: "heart-handshake",
 
     href: "/services",
   },
@@ -106,6 +110,8 @@ export const audiences = [
     shortDescription:
       "Reliable digital infrastructure for development and community organisations.",
 
+    icon: "globe",
+
     href: "/services",
   },
 
@@ -120,6 +126,8 @@ export const audiences = [
     shortDescription:
       "Launch-ready digital experiences built for speed and growth.",
 
+    icon: "rocket",
+
     href: "/services",
   },
 ] as const;
@@ -133,7 +141,7 @@ export const services = [
   {
     slug: "website-development",
 
-    icon: "🎨",
+    icon: "palette",
 
     title: "Website Development",
 
@@ -158,7 +166,7 @@ export const services = [
   {
     slug: "seo",
 
-    icon: "🔍",
+    icon: "search",
 
     title: "SEO & AI Discovery",
 
@@ -183,7 +191,7 @@ export const services = [
   {
     slug: "branding",
 
-    icon: "🖌️",
+    icon: "brush",
 
     title: "Branding & Visual Identity",
 
@@ -208,7 +216,7 @@ export const services = [
   {
     slug: "digital-strategy",
 
-    icon: "🧭",
+    icon: "compass",
 
     title: "Digital Strategy",
 
@@ -233,7 +241,7 @@ export const services = [
   {
     slug: "training-capacity-building",
 
-    icon: "🎓",
+    icon: "graduation-cap",
 
     title: "Training & Capacity Building",
 
@@ -258,7 +266,7 @@ export const services = [
   {
     slug: "digital-products",
 
-    icon: "🛠️",
+    icon: "wrench",
 
     title: "Digital Products & Platforms",
 

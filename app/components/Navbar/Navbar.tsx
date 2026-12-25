@@ -1,10 +1,9 @@
-// app/components/Navbar/Navbar.tsx
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { MapPin, Globe, ArrowUpRight, Menu, X } from "lucide-react";
 import Button from "../Button/Button";
 
 const navLinks = [
@@ -20,87 +19,69 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
   return (
-    <header 
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled 
-          ? "border-b border-mint bg-cream/95 backdrop-blur-md shadow-sm" 
-          : "border-b border-mint/50 bg-cream/90 backdrop-blur-sm"
+    <header
+      className={`sticky top-0 z-50 w-full border-b border-border transition-all duration-300 ${
+        isScrolled
+          ? "bg-white/90 backdrop-blur-md"
+          : "bg-white/70 backdrop-blur-sm"
       }`}
     >
-      <nav className="container-site flex min-h-[72px] items-center justify-between gap-8 md:min-h-[76px]">
-        {/* Brand / Logo */}
+      <nav className="container-site flex min-h-[76px] items-center justify-between gap-8">
+        {/* Brand */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-lg font-extrabold text-primary-dark transition-colors hover:text-primary group"
+          className="inline-flex items-center gap-2 font-heading text-[20px] font-semibold tracking-[-0.04em] text-ink transition-colors hover:text-green-dark"
           onClick={() => setIsOpen(false)}
         >
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 transition-transform duration-300 group-hover:scale-105 group-hover:shadow-md">
-            <Image
-              src="/Logo.png"
-              alt="ReactNow Dev logo"
-              width={34}
-              height={31}
-              className="h-[30px] w-auto transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105"
-              priority
-            />
-          </div>
-          <span className="text-[1.05rem] font-extrabold tracking-tight">
-            ReactNow Dev
+          <span>
+            ReactNow Dev<span className="text-green">.</span>
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-6 lg:flex">
+        {/* Desktop Nav */}
+        <div className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative inline-flex min-h-[44px] items-center text-[0.9rem] font-semibold transition-colors duration-200 ${
-                  isActive 
-                    ? "text-primary" 
-                    : "text-ink hover:text-primary"
+                className={`relative inline-flex min-h-[40px] items-center text-[15px] font-medium transition-colors duration-200 ${
+                  isActive ? "text-ink font-semibold" : "text-muted hover:text-ink"
                 }`}
               >
                 {link.label}
-                <span 
-                  className={`absolute bottom-1 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-primary to-secondary transition-transform duration-300 ${
-                    isActive ? "scale-x-100" : "scale-x-0"
-                  } hover:scale-x-100`}
-                />
+                {isActive && (
+                  <span
+                    className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-green"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
@@ -108,115 +89,86 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden lg:block">
-          <Button 
-            href="/contact" 
-            className="bg-gradient-to-r from-primary to-secondary text-white shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
-          >
-            Start a project
+          <Button href="/contact" className="px-5 py-2.5 text-[14px]">
+            <span>Start a project</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </Button>
         </div>
 
-        {/* Mobile Menu Button - Hamburger */}
+        {/* Mobile Toggle */}
         <button
           type="button"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          onClick={toggleMenu}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-mint bg-white/80 text-ink transition-all duration-200 hover:border-primary hover:bg-mint-light hover:text-primary lg:hidden focus:outline-none focus:ring-2 focus:ring-primary/50"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white/90 text-ink transition-colors hover:border-green/50 hover:text-green-dark lg:hidden"
         >
-          <div className="relative h-[18px] w-[22px]">
-            <span
-              className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ${
-                isOpen ? "top-2 rotate-45" : "top-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-2 h-[2px] w-full rounded-full bg-current transition-all duration-300 ${
-                isOpen ? "opacity-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`absolute left-0 h-[2px] w-full rounded-full bg-current transition-all duration-300 ${
-                isOpen ? "top-2 -rotate-45" : "top-4"
-              }`}
-            />
-          </div>
+          {isOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
       </nav>
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile Drawer */}
       <div
         id="mobile-menu"
-        className={`lg:hidden fixed inset-x-0 top-[72px] z-40 bg-cream/98 backdrop-blur-lg transition-all duration-300 ease-in-out ${
-          isOpen 
-            ? "opacity-100 visible translate-y-0" 
-            : "opacity-0 invisible -translate-y-4"
+        className={`fixed inset-x-0 top-[76px] z-40 h-[calc(100vh-76px)] bg-white/98 backdrop-blur-lg transition-all duration-300 lg:hidden ${
+          isOpen
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-3 opacity-0 pointer-events-none"
         }`}
-        style={{ height: "calc(100vh - 72px)" }}
       >
-        <div className="container-site flex h-full flex-col overflow-y-auto py-6">
-          <div className="flex flex-col gap-1">
-            {navLinks.map((link, index) => {
-              const isActive = pathname === link.href;
+        <div className="container-site flex h-full flex-col overflow-y-auto py-8">
+          <div className="flex flex-col border-t border-border">
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center justify-between rounded-lg px-4 py-3.5 text-[1.05rem] font-semibold transition-all duration-200 ${
-                    isActive
-                      ? "bg-gradient-to-r from-primary/10 to-secondary/10 text-primary"
-                      : "text-ink hover:bg-mint-light/50 hover:text-primary"
+                  className={`flex items-center justify-between border-b border-border py-4 font-heading text-[22px] font-medium tracking-[-0.03em] transition-all duration-200 hover:pl-3 ${
+                    isActive ? "text-green-dark" : "text-ink hover:text-green-dark"
                   }`}
-                  style={{
-                    animationDelay: `${index * 50}ms`,
-                  }}
                 >
                   <span>{link.label}</span>
-                  {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-primary to-secondary" />
-                  )}
+                  <ArrowUpRight className="h-5 w-5 text-green" aria-hidden="true" />
                 </Link>
               );
             })}
           </div>
 
-          <div className="mt-6 space-y-4 border-t border-mint pt-6">
-            {/* FIXED: Replaced Button with Link to handle onClick */}
-            <Link 
-              href="/contact" 
-              className="w-full inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-primary to-secondary text-white shadow-md transition-all duration-300 hover:shadow-lg text-center"
+          <div className="mt-8 space-y-5">
+            <Link
+              href="/contact"
               onClick={() => setIsOpen(false)}
+              className="action-link w-full justify-center"
             >
-              Start a project ✨
+              <span>Start a project</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-mint-light px-3 py-1.5 text-xs font-semibold text-gray">
-                📍 Nairobi, Kenya
+            <div className="flex flex-wrap gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-eyebrow">
+                <MapPin className="h-3.5 w-3.5 text-green" aria-hidden="true" />
+                Nairobi, Kenya
               </span>
-              <span className="rounded-full bg-mint-light px-3 py-1.5 text-xs font-semibold text-gray">
-                🌍 East Africa
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-eyebrow">
+                <Globe className="h-3.5 w-3.5 text-green" aria-hidden="true" />
+                East Africa
               </span>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-gray-muted">
-              <span>© 2026 ReactNow Dev</span>
-              <span className="h-3 w-px bg-mint" />
-              <span>All rights reserved</span>
-            </div>
+            <p className="text-xs text-index">
+              © {new Date().getFullYear()} ReactNow Dev · All rights reserved
+            </p>
           </div>
         </div>
       </div>
-
-      {/* Overlay */}
-      {isOpen && (
-        <div 
-          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-sm lg:hidden"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
     </header>
   );
 }

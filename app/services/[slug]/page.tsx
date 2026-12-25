@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import Container from "../../components/Container/page";
 import Button from "../../components/Button/Button";
+import Icon from "../../components/Icon/Icon";
 import { services, cta } from "../../lib/content";
-import styles from "../../styles/Services.module.css";
-import shared from "../../styles/shared.module.css";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -47,67 +47,68 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <main>
-      {/* =========================================================
-          HEADER
-      ========================================================= */}
-      <section className={`relative overflow-hidden bg-navy text-white ${shared.heroBlobs}`}>
-        <Container className={`relative section-y ${shared.fadeInUp}`}>
+      {/* HEADER */}
+      <section className="section-border py-20 md:py-28">
+        <Container>
           <Link
             href="/services"
-            className="text-sm font-semibold text-blue-light hover:underline"
+            className="inline-flex items-center gap-2 text-[14px] font-semibold text-eyebrow transition-colors hover:text-green-dark"
           >
-            ← All services
+            <ArrowLeft className="h-4 w-4 text-green" aria-hidden="true" />
+            All services
           </Link>
 
-          <div className="mt-6 flex items-center gap-4">
-            <div className={styles.iconBadge} aria-hidden="true">
-              {service.icon}
-            </div>
-            <h1 className="max-w-2xl text-4xl font-bold leading-tight md:text-5xl">
-              {service.title}
-            </h1>
+          <div className="mt-8 flex items-center gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-white/80 text-green backdrop-blur-sm">
+              <Icon name={service.icon} className="h-6 w-6" />
+            </span>
+            <span className="card-index">
+              {service.slug.replace(/-/g, " ")}
+            </span>
           </div>
 
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
+          <h1 className="mt-6 max-w-[780px] font-heading text-[clamp(40px,5.8vw,72px)] font-medium leading-[1.06] tracking-[-0.045em] text-ink">
+            {service.title}
+          </h1>
+
+          <p className="mt-6 max-w-[600px] text-[17px] leading-[1.7] text-muted">
             {service.summary}
           </p>
 
-          <div className="mt-8">
-            <Button href="/contact" variant="secondary">
-              Start a project
+          <div className="mt-9">
+            <Button href="/contact">
+              <span>Start a project</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </Container>
       </section>
 
-      {/* =========================================================
-          DETAIL
-      ========================================================= */}
-      <section className="section-y">
+      {/* DETAIL */}
+      <section className="section-border section-y">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.35fr_1fr]">
             <div>
-              <h2 className="text-2xl font-bold text-navy">Overview</h2>
-              <p className="mt-4 text-base leading-relaxed text-gray">
+              <div className="eyebrow">Overview</div>
+              <p className="max-w-[640px] text-[18px] leading-[1.75] text-muted">
                 {service.description}
               </p>
             </div>
 
-            <div className="rounded-lg border border-border bg-light p-7">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-navy">
-                What&apos;s included
-              </h3>
-
-              <ul className="mt-5 flex flex-col gap-3">
+            <div className="card-glass p-8">
+              <div className="eyebrow">What&apos;s included</div>
+              <ul className="flex flex-col border-t border-border">
                 {service.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-3 text-sm text-gray"
+                    className="flex items-center gap-3.5 border-b border-border py-3.5 text-[15px] text-ink"
                   >
-                    <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-xs font-bold ${styles.checkBullet}`}>
-                      ✓
-                    </span>
-                    {feature}
+                    <Check
+                      className="h-4 w-4 shrink-0 text-green"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -116,53 +117,66 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </Container>
       </section>
 
-      {/* =========================================================
-          OTHER SERVICES
-      ========================================================= */}
-      <section className="section-y bg-light">
+      {/* OTHER SERVICES */}
+      <section className="section-border section-y">
         <Container>
-          <h2 className="text-2xl font-bold text-navy">Other services</h2>
+          <div className="eyebrow">More capabilities</div>
+          <h2 className="mb-10 font-heading text-[clamp(30px,4vw,44px)] font-medium tracking-[-0.04em] text-ink">
+            Other services
+          </h2>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {otherServices.map((item) => (
-              <article
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {otherServices.map((item, idx) => (
+              <Link
                 key={item.slug}
-                className={`rounded-lg border border-border bg-white p-6 ${styles.serviceCard}`}
+                href={item.href}
+                className="card-glass group flex h-full flex-col p-7"
               >
-                <div className={styles.serviceCardHead}>
-                  <div className={styles.iconBadge} aria-hidden="true">
-                    {item.icon}
-                  </div>
-                  <h3 className="font-semibold text-navy">{item.title}</h3>
+                <div className="mb-8 flex items-center justify-between">
+                  <span className="card-index">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <Icon
+                    name={item.icon}
+                    className="h-5 w-5 text-eyebrow transition-colors group-hover:text-green"
+                  />
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-gray">
+                <h3 className="font-heading text-[22px] font-medium tracking-[-0.03em] text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 flex-1 text-[15px] leading-[1.65] text-muted">
                   {item.summary}
                 </p>
-                <div className="mt-4">
-                  <Button href={item.href} variant="ghost">
-                    Learn more →
-                  </Button>
-                </div>
-              </article>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-bold text-ink group-hover:text-green-dark">
+                  Learn more
+                  <ArrowUpRight className="h-4 w-4 text-green" aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* =========================================================
-          CTA
-      ========================================================= */}
+      {/* CTA */}
       <section className="section-y">
-        <Container className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-bold text-navy md:text-3xl">
-            {cta.title}
-          </h2>
-          <p className="mt-4 text-gray">{cta.description}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button href={cta.primary.href}>{cta.primary.label}</Button>
-            <Button href={cta.secondary.href} variant="ghost">
-              {cta.secondary.label}
-            </Button>
+        <Container>
+          <div className="max-w-[700px]">
+            <h2 className="font-heading text-[clamp(32px,4.5vw,52px)] font-medium leading-[1.08] tracking-[-0.045em] text-ink">
+              {cta.title}
+            </h2>
+            <p className="mt-5 text-[17px] leading-[1.7] text-muted">
+              {cta.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href={cta.primary.href}>
+                <span>{cta.primary.label}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href={cta.secondary.href} variant="ghost">
+                <span>{cta.secondary.label}</span>
+                <ArrowUpRight className="h-4 w-4 text-green" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

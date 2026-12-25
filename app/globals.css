@@ -1,101 +1,81 @@
 @import "tailwindcss";
 
 /* ============================================================
-   REACTNOW DEV — GLOBAL DESIGN SYSTEM
-   PALETTE: #3368A0 (Primary Blue), #66A3BF (Secondary Blue)
-            #C8DFDB (Light Mint), #F2EFE7 (Warm White)
+   REACT NOW DEV — INTERACTIVE WHITE DESIGN SYSTEM
+   PALETTE: #ffffff (White), #14211c (Ink), #66736c (Muted)
+            #20c05b (Green Accent), #edf0ed (Border)
+   FONTS:   Outfit (Headings), Karla (Body)
    ============================================================ */
 
 :root {
-  /* -----------------------------
-     Core surfaces
-     ----------------------------- */
+  --white: #ffffff;
+  --background: #ffffff;
+  --foreground: #14211c;
 
-  --background: #F2EFE8;
-  --foreground: #1a2a3a;
+  --color-ink: #14211c;
+  --color-muted: #66736c;
+  --color-eyebrow: #52675a;
+  --color-index: #91a098;
 
-  /* -----------------------------
-     Brand - New Palette
-     ----------------------------- */
+  --color-green: #20c05b;
+  --color-green-dark: #159b47;
+  --color-green-soft: rgba(32, 192, 91, 0.1);
+  --color-green-border: rgba(32, 192, 91, 0.45);
 
-  --color-primary: #3368A0;
-  --color-primary-dark: #1a4a7a;
-  --color-primary-light: #4a8ac0;
-  --color-primary-muted: #5a78a0;
+  --color-border: #edf0ed;
+  --color-card-border: rgba(224, 233, 226, 0.9);
+  --color-card-bg: rgba(255, 255, 255, 0.67);
 
-  --color-secondary: #66A3BF;
-  --color-secondary-light: #8ac0d4;
-  --color-secondary-dark: #4a87a3;
+  /* Compatibility aliases so existing utility classes map to the new theme */
+  --color-primary: #20c05b;
+  --color-primary-dark: #159b47;
+  --color-primary-light: #4cd27e;
+  --color-primary-muted: #52675a;
 
-  --color-mint: #C8DFDB;
-  --color-mint-light: #dceeea;
-  --color-mint-dark: #b0ccc7;
+  --color-secondary: #14211c;
+  --color-secondary-light: #52675a;
+  --color-secondary-dark: #14211c;
 
-  --color-cream: #F2EFE7;
-  --color-cream-dark: #e5e0d5;
-  --color-cream-warm: #f5f2eb;
+  --color-navy: #14211c;
+  --color-navy-2: #1c2e27;
+  --color-blue: #20c05b;
+  --color-blue-light: #20c05b;
+  --color-pink: #20c05b;
+  --color-pink-ink: #159b47;
+  --color-pink-light: #4cd27e;
 
-  /* -----------------------------
-     Supporting UI colours
-     ----------------------------- */
+  --color-mint: #edf0ed;
+  --color-mint-light: #f6f9f6;
+  --color-mint-dark: #dce3dd;
 
-  --color-ink: #1a2a3a;
-  --color-gray: #5a6a7a;
-  --color-gray-light: #8a9aaa;
-  --color-gray-muted: #b0c0cc;
+  --color-cream: #ffffff;
+  --color-cream-dark: #f6f9f6;
+  --color-cream-warm: #fafcfa;
 
-  --color-light: #F2EFE7;
-  --color-border: #d5d8d0;
+  --color-gray: #66736c;
+  --color-gray-light: #91a098;
+  --color-gray-muted: #91a098;
+  --color-light: #f6f9f6;
 
-  /* -----------------------------
-     Effects
-     ----------------------------- */
-
-  --shadow-sm: 0 2px 8px rgba(51, 104, 160, 0.08);
-  --shadow-md: 0 10px 30px rgba(51, 104, 160, 0.10);
-  --shadow-lg: 0 20px 50px rgba(51, 104, 160, 0.15);
-
-  /* -----------------------------
-     Radius
-     ----------------------------- */
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --radius-full: 999px;
-
-  /* -----------------------------
-     Fluid typography
-     ----------------------------- */
-
-  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
-  --text-h1: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
-  --text-h2: clamp(1.6rem, 1.3rem + 1vw, 2.35rem);
-  --text-h3: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
-
-  /* -----------------------------
-     Spacing
-     ----------------------------- */
-
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
+  /* Effects */
+  --shadow-card: 0 20px 55px rgba(30, 70, 45, 0.07);
 }
-
-/* ============================================================
-   TAILWIND THEME
-   ============================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-karla), "Karla", Arial, sans-serif;
+  --font-heading: var(--font-outfit), "Outfit", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-eyebrow: var(--color-eyebrow);
+  --color-index: var(--color-index);
+
+  --color-green: var(--color-green);
+  --color-green-dark: var(--color-green-dark);
 
   --color-primary: var(--color-primary);
   --color-primary-dark: var(--color-primary-dark);
@@ -106,6 +86,12 @@
   --color-secondary-light: var(--color-secondary-light);
   --color-secondary-dark: var(--color-secondary-dark);
 
+  --color-navy: var(--color-navy);
+  --color-blue: var(--color-blue);
+  --color-blue-light: var(--color-blue-light);
+  --color-pink: var(--color-pink);
+  --color-pink-ink: var(--color-pink-ink);
+
   --color-mint: var(--color-mint);
   --color-mint-light: var(--color-mint-light);
   --color-mint-dark: var(--color-mint-dark);
@@ -114,17 +100,15 @@
   --color-cream-dark: var(--color-cream-dark);
   --color-cream-warm: var(--color-cream-warm);
 
-  --color-ink: var(--color-ink);
   --color-gray: var(--color-gray);
   --color-gray-light: var(--color-gray-light);
   --color-gray-muted: var(--color-gray-muted);
-
   --color-light: var(--color-light);
   --color-border: var(--color-border);
 }
 
 /* ============================================================
-   RESET
+   RESET & BASE
    ============================================================ */
 
 *,
@@ -135,17 +119,31 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--color-ink);
+  font-family: var(--font-karla), "Karla", Arial, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-outfit), "Outfit", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  text-wrap: balance;
 }
 
 img,
@@ -170,368 +168,138 @@ a {
 }
 
 ::selection {
-  background: var(--color-primary);
+  background: var(--color-green);
   color: #ffffff;
 }
 
-/* ============================================================
-   ACCESSIBILITY
-   ============================================================ */
-
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--color-green);
   outline-offset: 3px;
 }
 
 /* ============================================================
-   TYPOGRAPHY - ALL HEADINGS VISIBLE EVERYWHERE
+   LAYOUT PRIMITIVES
    ============================================================ */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-  text-wrap: balance;
-}
+@layer components {
+  .container-site {
+    width: min(1300px, calc(100% - 64px));
+    margin-inline: auto;
+  }
 
-/* Default heading color - dark blue for light backgrounds */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-primary-dark);
-}
+  @media (max-width: 768px) {
+    .container-site {
+      width: calc(100% - 40px);
+    }
+  }
 
-p {
-  text-wrap: pretty;
-  color: var(--color-ink);
-}
+  @media (max-width: 480px) {
+    .container-site {
+      width: calc(100% - 36px);
+    }
+  }
 
-/* ============================================================
-   HERO SECTION - FULL VISIBILITY FIX
-   ============================================================ */
+  .section-y {
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
 
-/* Hero container with dark gradient background */
-.hero-container {
-  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-  position: relative;
-  overflow: hidden;
-}
+  @media (max-width: 768px) {
+    .section-y {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+  }
 
-/* ALL text in hero - FORCED WHITE */
-.hero-container * {
-  color: #ffffff !important;
-}
+  .section-border {
+    border-bottom: 1px solid var(--color-border);
+  }
 
-/* Exception for gradient text - keep gradient effect */
-.hero-container .text-gradient {
-  background: linear-gradient(135deg, #ffffff, var(--color-secondary-light)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-karla), "Karla", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-eyebrow);
+    margin-bottom: 24px;
+  }
 
-.hero-container .text-gradient-warm {
-  background: linear-gradient(135deg, #ffffff, var(--color-secondary-light), var(--color-mint)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-green);
+    flex-shrink: 0;
+  }
 
-/* Hero badge - visible */
-.hero-container .hero-badge {
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  backdrop-filter: blur(10px);
-}
+  .card-glass {
+    border: 1px solid var(--color-card-border);
+    border-radius: 18px;
+    background: var(--color-card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      transform 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
 
-/* Hero subtitle - visible */
-.hero-container .hero-subtitle {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
+  .card-glass:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-green-border);
+    box-shadow: var(--shadow-card);
+  }
 
-/* ============================================================
-   DARK SECTION - FULL VISIBILITY
-   ============================================================ */
+  .card-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-karla), "Karla", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-index);
+  }
 
-/* Any section with dark background - FORCE WHITE TEXT */
-.bg-primary-dark,
-.bg-primary,
-section.bg-primary-dark,
-section.bg-primary {
-  color: #ffffff !important;
-}
+  .approach-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: padding 0.3s ease, border-color 0.3s ease;
+  }
 
-.bg-primary-dark *,
-.bg-primary *,
-section.bg-primary-dark *,
-section.bg-primary * {
-  color: #ffffff !important;
-}
+  .approach-row:hover {
+    padding-left: 12px;
+    border-bottom-color: var(--color-green-border);
+  }
 
-/* Exception for gradient text in dark sections */
-.bg-primary-dark .text-gradient,
-.bg-primary .text-gradient {
-  background: linear-gradient(135deg, #ffffff, var(--color-secondary-light)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 24px;
+    background: var(--color-green);
+    color: #ffffff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
 
-.bg-primary-dark .text-gradient-warm,
-.bg-primary .text-gradient-warm {
-  background: linear-gradient(135deg, #ffffff, var(--color-secondary-light), var(--color-mint)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-}
-
-/* Muted text in dark sections - slightly transparent but visible */
-.bg-primary-dark .text-white\/70,
-.bg-primary .text-white\/70 {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.bg-primary-dark .text-white\/80,
-.bg-primary .text-white\/80 {
-  color: rgba(255, 255, 255, 0.85) !important;
-}
-
-.bg-primary-dark .text-white\/90,
-.bg-primary .text-white\/90 {
-  color: rgba(255, 255, 255, 0.95) !important;
-}
-
-/* ============================================================
-   LIGHT SECTION - FULL VISIBILITY
-   ============================================================ */
-
-/* Sections with light backgrounds - dark text */
-.bg-cream,
-.bg-cream-warm,
-.bg-mint,
-.bg-mint-light,
-.bg-white {
-  color: var(--foreground) !important;
-}
-
-.bg-cream h1,
-.bg-cream h2,
-.bg-cream h3,
-.bg-cream h4,
-.bg-cream-warm h1,
-.bg-cream-warm h2,
-.bg-cream-warm h3,
-.bg-cream-warm h4,
-.bg-mint h1,
-.bg-mint h2,
-.bg-mint h3,
-.bg-mint h4,
-.bg-mint-light h1,
-.bg-mint-light h2,
-.bg-mint-light h3,
-.bg-mint-light h4,
-.bg-white h1,
-.bg-white h2,
-.bg-white h3,
-.bg-white h4 {
-  color: var(--color-primary-dark) !important;
-}
-
-.bg-cream p,
-.bg-cream-warm p,
-.bg-mint p,
-.bg-mint-light p,
-.bg-white p {
-  color: var(--color-ink) !important;
-}
-
-.bg-cream .text-gray,
-.bg-cream-warm .text-gray,
-.bg-mint .text-gray,
-.bg-mint-light .text-gray,
-.bg-white .text-gray {
-  color: var(--color-gray) !important;
-}
-
-/* ============================================================
-   BUTTON VISIBILITY - ALWAYS VISIBLE
-   ============================================================ */
-
-/* Primary button - visible on all backgrounds */
-.btn-primary {
-  background: var(--color-primary) !important;
-  color: #ffffff !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: 2px solid var(--color-primary) !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-primary:hover {
-  background: var(--color-primary-dark) !important;
-  border-color: var(--color-primary-dark) !important;
-}
-
-/* Secondary button - visible on all backgrounds */
-.btn-secondary {
-  background: var(--color-secondary) !important;
-  color: #ffffff !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: 2px solid var(--color-secondary) !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  background: var(--color-secondary-dark) !important;
-  border-color: var(--color-secondary-dark) !important;
-}
-
-/* White button - visible on all backgrounds */
-.btn-white {
-  background: #ffffff !important;
-  color: var(--color-primary) !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: 2px solid #ffffff !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-white:hover {
-  background: var(--color-cream-dark) !important;
-  border-color: var(--color-cream-dark) !important;
-}
-
-/* Ghost white button - visible on dark backgrounds */
-.btn-ghost-white {
-  background: transparent !important;
-  color: #ffffff !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: 2px solid rgba(255, 255, 255, 0.3) !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-ghost-white:hover {
-  background: rgba(255, 255, 255, 0.15) !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-/* Outline button - visible on light backgrounds */
-.btn-outline {
-  background: transparent !important;
-  color: var(--color-primary) !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: 2px solid var(--color-primary) !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-outline:hover {
-  background: var(--color-primary) !important;
-  color: #ffffff !important;
-}
-
-/* Gradient button - visible everywhere */
-.btn-gradient {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
-  color: #ffffff !important;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  border: none !important;
-  display: inline-block;
-  cursor: pointer;
-}
-
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-/* ============================================================
-   GLOBAL LAYOUT UTILITIES
-   ============================================================ */
-
-.container-site {
-  width: min(100% - 3rem, 1160px);
-  margin-inline: auto;
-}
-
-.section-y {
-  padding-block: clamp(4rem, 7vw, 7rem);
-}
-
-.section-y-sm {
-  padding-block: clamp(3rem, 5vw, 5rem);
-}
-
-/* ============================================================
-   GRADIENT UTILITIES
-   ============================================================ */
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-gradient-warm {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary-light), var(--color-mint));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.brand-gradient {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-}
-
-.brand-gradient-light {
-  background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
-}
-
-/* ============================================================
-   SCROLLBAR
-   ============================================================ */
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) var(--color-mint-light);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-mint-light);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border: 2px solid var(--color-mint-light);
-  border-radius: var(--radius-full);
+  .action-link:hover {
+    background: var(--color-green-dark);
+    transform: translateY(-3px);
+  }
 }
 
 /* ============================================================
@@ -539,25 +307,11 @@ section.bg-primary * {
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 640px) {
-  .container-site {
-    width: calc(100% - 1.5rem);
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

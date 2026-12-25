@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "../../lib/content";
-import styles from "../../styles/Contact.module.css";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -27,10 +27,13 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-navy">
+          <label
+            htmlFor="name"
+            className="mb-2 block text-[13px] font-bold uppercase tracking-[0.06em] text-eyebrow"
+          >
             Name
           </label>
           <input
@@ -40,13 +43,16 @@ export default function ContactForm() {
             required
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-ink outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+            className="w-full rounded-xl border border-[#dfe6e0] bg-white/90 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors focus:border-green focus:ring-2 focus:ring-green/15"
             placeholder="Jane Doe"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-navy">
+          <label
+            htmlFor="email"
+            className="mb-2 block text-[13px] font-bold uppercase tracking-[0.06em] text-eyebrow"
+          >
             Email
           </label>
           <input
@@ -56,14 +62,17 @@ export default function ContactForm() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-ink outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+            className="w-full rounded-xl border border-[#dfe6e0] bg-white/90 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors focus:border-green focus:ring-2 focus:ring-green/15"
             placeholder="jane@organisation.org"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="organisation" className="mb-1.5 block text-sm font-semibold text-navy">
+        <label
+          htmlFor="organisation"
+          className="mb-2 block text-[13px] font-bold uppercase tracking-[0.06em] text-eyebrow"
+        >
           Organisation
         </label>
         <input
@@ -72,13 +81,16 @@ export default function ContactForm() {
           type="text"
           value={organisation}
           onChange={(event) => setOrganisation(event.target.value)}
-          className="w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-ink outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+          className="w-full rounded-xl border border-[#dfe6e0] bg-white/90 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors focus:border-green focus:ring-2 focus:ring-green/15"
           placeholder="Your organisation's name"
         />
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-navy">
+        <label
+          htmlFor="message"
+          className="mb-2 block text-[13px] font-bold uppercase tracking-[0.06em] text-eyebrow"
+        >
           Tell us about your project
         </label>
         <textarea
@@ -88,23 +100,27 @@ export default function ContactForm() {
           rows={5}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          className="w-full resize-none rounded-lg border border-border bg-white px-4 py-3 text-sm text-ink outline-none focus:border-blue focus:ring-2 focus:ring-blue/20"
+          className="w-full resize-none rounded-xl border border-[#dfe6e0] bg-white/90 px-4 py-3.5 text-[15px] text-ink outline-none transition-colors focus:border-green focus:ring-2 focus:ring-green/15"
           placeholder="What do you need your website to do?"
         />
       </div>
 
       <button
         type="submit"
-        className={`inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-blue focus:ring-offset-2 ${styles.submitButton}`}
+        className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-green px-7 py-3.5 text-[15px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-dark focus:outline-none focus:ring-2 focus:ring-green focus:ring-offset-2"
       >
-        Send message
+        <span>Send message</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
       </button>
 
       {sent && (
-        <p className="text-sm text-gray">
+        <p className="text-[15px] leading-[1.6] text-muted">
           Your email app should have opened with this pre-filled — just hit
           send. If nothing opened, email us directly at{" "}
-          <a href={`mailto:${site.email}`} className="font-semibold text-blue hover:underline">
+          <a
+            href={`mailto:${site.email}`}
+            className="font-semibold text-green-dark hover:underline"
+          >
             {site.email}
           </a>
           .

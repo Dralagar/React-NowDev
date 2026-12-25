@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { site, footer, socialLinks } from "../../lib/content";
 import styles from "../../styles/Footer.module.css";
 
@@ -11,28 +11,19 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.top}>
           {/* Brand */}
-          <div className={styles.brandColumn}>
+          <div>
             <Link
               href="/"
               className={styles.brand}
               aria-label={`${site.name} home`}
             >
-              <span className={styles.logoWrapper}>
-                <Image
-                  src="/logo.png"
-                  alt=""
-                  width={40}
-                  height={36}
-                  className={styles.logo}
-                />
+              <span>
+                {site.name}
+                <span className="text-green">.</span>
               </span>
-
-              <span>{site.name}</span>
             </Link>
 
-            <p className={styles.description}>
-              {footer.description}
-            </p>
+            <p className={styles.description}>{footer.description}</p>
 
             <div className={styles.socials}>
               {socialLinks.map((link) => (
@@ -44,7 +35,8 @@ export default function Footer() {
                   className={styles.social}
                   aria-label={`Visit ${link.label}`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="h-3 w-3 text-green" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -53,21 +45,13 @@ export default function Footer() {
           {/* Footer navigation */}
           <div className={styles.columns}>
             {footer.columns.map((column) => (
-              <div
-                key={column.title}
-                className={styles.column}
-              >
-                <h2 className={styles.columnTitle}>
-                  {column.title}
-                </h2>
+              <div key={column.title}>
+                <h2 className={styles.columnTitle}>{column.title}</h2>
 
                 <ul className={styles.links}>
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={styles.footerLink}
-                      >
+                      <Link href={link.href} className={styles.footerLink}>
                         {link.label}
                       </Link>
                     </li>
@@ -85,15 +69,8 @@ export default function Footer() {
           </p>
 
           <div className={styles.contact}>
-            <a href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-
-            <a
-              href={`tel:${site.phone.replace(/\s+/g, "")}`}
-            >
-              {site.phone}
-            </a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`tel:${site.phone.replace(/\s+/g, "")}`}>{site.phone}</a>
           </div>
         </div>
       </div>

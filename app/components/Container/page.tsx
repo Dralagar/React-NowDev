@@ -10,17 +10,7 @@ export default function Container({
   className = "",
 }: ContainerProps) {
   return (
-    <div
-      className={`
-        mx-auto
-        w-full
-        max-w-[1200px]
-        px-5
-        sm:px-6
-        lg:px-8
-        ${className}
-      `}
-    >
+    <div className={`container-site ${className}`}>
       {children}
     </div>
   );
