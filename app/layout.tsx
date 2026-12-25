@@ -5,7 +5,6 @@ import { Outfit, Karla } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import LiquidCanvas from "./components/LiquidCanvas/LiquidCanvas";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -78,8 +77,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={`${outfit.variable} ${karla.variable} h-full antialiased`}
     >
       <body className="relative min-h-full flex flex-col bg-white text-ink overflow-x-hidden">
-        <LiquidCanvas />
-        <div className="relative z-10 flex min-h-full flex-1 flex-col isolate">
+        <div className="relative flex min-h-full flex-1 flex-col">
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />
